@@ -23,4 +23,4 @@ dist/
 
 # Cache
 .vscode/
-.ipynb_checkpoints/
+.ipynb_checkpoints/dataset/dataset/

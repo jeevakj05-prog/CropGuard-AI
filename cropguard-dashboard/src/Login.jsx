@@ -4,7 +4,8 @@ import { signInWithCustomToken, updateProfile } from "firebase/auth";
 import { auth } from "./firebase";
 import "./Login.css";
 
-const AUTH_API = "http://127.0.0.1:5001";
+// Public cloud authentication API
+const AUTH_API = import.meta.env.VITE_AUTH_API_URL;
 
 export default function Login() {
   const [name, setName] = useState("");
@@ -18,6 +19,11 @@ export default function Login() {
 
     if (!name.trim() || !password) {
       setMessage("Enter your name and password.");
+      return;
+    }
+
+    if (!AUTH_API) {
+      setMessage("Authentication server is not configured.");
       return;
     }
 
@@ -41,11 +47,14 @@ export default function Login() {
         throw new Error(data.message || "Login failed.");
       }
 
-      const userCredential = await signInWithCustomToken(auth, data.token);
+      const userCredential = await signInWithCustomToken(
+        auth,
+        data.token
+      );
 
-await updateProfile(userCredential.user, {
-  displayName: data.name
-});
+      await updateProfile(userCredential.user, {
+        displayName: data.name
+      });
 
     } catch (error) {
       console.error("Login error:", error);
@@ -71,12 +80,14 @@ await updateProfile(userCredential.user, {
             </div>
 
             <h1>Welcome Back</h1>
+
             <p className="login-subtitle">
               Sign in to monitor and protect your farm.
             </p>
 
             <form onSubmit={handleLogin}>
               <label>Name</label>
+
               <input
                 type="text"
                 placeholder="Enter your name"
@@ -86,6 +97,7 @@ await updateProfile(userCredential.user, {
               />
 
               <label>Password</label>
+
               <input
                 type="password"
                 placeholder="Enter your password"

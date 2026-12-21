@@ -12,4 +12,6 @@ dist/
 **/instance/
 *.db
 .vscode/
-.ipynb_checkpoints/dataset/dataset/
+.ipynb_checkpoints/dataset/dataset/dataset/dataset/
+
+dataset/dataset/

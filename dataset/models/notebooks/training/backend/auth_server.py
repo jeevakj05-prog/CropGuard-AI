@@ -1,7 +1,9 @@
 
 import os
+import json
 import sqlite3
 import hashlib
+from pathlib import Path
 
 import firebase_admin
 from firebase_admin import credentials, auth
@@ -9,24 +11,32 @@ from firebase_admin import credentials, auth
 from flask import Flask, request, jsonify
 from flask_cors import CORS
 from werkzeug.security import generate_password_hash, check_password_hash
-from pathlib import Path
 
 app = Flask(__name__)
 CORS(app)
 
 # Firebase Admin initialization
-BASE_DIR = Path(__file__).resolve().parent
-SERVICE_ACCOUNT = BASE_DIR / "firebase-service-account.json"
+service_account_json = os.environ.get("FIREBASE_SERVICE_ACCOUNT_JSON")
+
+if not service_account_json:
+    raise RuntimeError(
+        "FIREBASE_SERVICE_ACCOUNT_JSON environment variable is missing."
+    )
 
 if not firebase_admin._apps:
-    credential = credentials.Certificate(str(SERVICE_ACCOUNT))
+    service_account_info = json.loads(service_account_json)
+    credential = credentials.Certificate(service_account_info)
     firebase_admin.initialize_app(credential)
 
-# User database
-INSTANCE_DIR = BASE_DIR / "instance"
-INSTANCE_DIR.mkdir(exist_ok=True)
+# Database configuration
+BASE_DIR = Path(__file__).resolve().parent
 
-DB_PATH = INSTANCE_DIR / "users.db"
+DB_PATH = os.environ.get(
+    "DATABASE_PATH",
+    str(BASE_DIR / "instance" / "users.db")
+)
+
+Path(DB_PATH).parent.mkdir(parents=True, exist_ok=True)
 
 
 def get_db():
@@ -89,7 +99,6 @@ def login():
             (username_key,)
         ).fetchone()
 
-        # First-time user: create account automatically
         if user is None:
             password_hash = generate_password_hash(password)
 
@@ -107,7 +116,6 @@ def login():
                     "message": "Account already exists. Try logging in again."
                 }), 409
 
-        # Existing user: verify password
         elif not check_password_hash(user["password_hash"], password):
             connection.close()
             return jsonify({
@@ -117,14 +125,12 @@ def login():
 
         connection.close()
 
-        # Create a stable Firebase UID from the username
         uid_hash = hashlib.sha256(
             username_key.encode("utf-8")
         ).hexdigest()
 
         firebase_uid = "cropguard_" + uid_hash[:40]
 
-        # Generate Firebase custom token
         custom_token = auth.create_custom_token(
             firebase_uid,
             {"username": username_key}
@@ -154,4 +160,5 @@ def health():
 
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5001, debug=False)
+    port = int(os.environ.get("PORT", 5001))
+    app.run(host="0.0.0.0", port=port)

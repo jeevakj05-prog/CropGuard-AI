@@ -1,7 +1,5 @@
 Flask
 flask-cors
-tensorflow
-numpy
-Pillow
-requests
+firebase-admin
 gunicorn
+Werkzeug

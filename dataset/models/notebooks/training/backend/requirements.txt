@@ -1,5 +1,8 @@
 Flask
 flask-cors
-firebase-admin
 gunicorn
 Werkzeug
+firebase-admin
+numpy
+tensorflow==2.16.1
+Pillow

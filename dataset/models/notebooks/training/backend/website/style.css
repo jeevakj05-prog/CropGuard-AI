@@ -1,0 +1,192 @@
+
+/* ==================================
+   CROPGUARD AI - MAIN STYLES
+================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f0f7f1;
+    color: #24352a;
+    min-height: 100vh;
+}
+
+/* HEADER */
+
+header {
+    background: linear-gradient(135deg, #14532d, #16a34a);
+    color: white;
+    text-align: center;
+    padding: 30px 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+}
+
+header h2 {
+    font-size: 30px;
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+}
+
+header p {
+    font-size: 15px;
+    color: #dcfce7;
+}
+
+/* MAIN CONTAINER */
+
+.container {
+    width: 90%;
+    max-width: 750px;
+    margin: 55px auto;
+    padding: 40px 30px;
+    background: white;
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: 0 8px 30px rgba(20, 83, 45, 0.10);
+}
+
+.container h1 {
+    color: #166534;
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.container > p {
+    color: #64748b;
+    font-size: 16px;
+    margin-bottom: 30px;
+}
+
+/* UPLOAD BOX */
+
+.upload-box {
+    border: 2px dashed #86c99a;
+    border-radius: 15px;
+    padding: 35px 20px;
+    background: #f7fcf8;
+    transition: 0.3s;
+}
+
+.upload-box:hover {
+    border-color: #16a34a;
+    background: #effaf1;
+}
+
+input[type="file"] {
+    display: block;
+    margin: 0 auto 25px;
+    max-width: 100%;
+    padding: 12px;
+    cursor: pointer;
+}
+
+/* IMAGE PREVIEW */
+
+#preview {
+    display: none;
+    width: 100%;
+    max-width: 300px;
+    max-height: 300px;
+    object-fit: contain;
+    margin: 15px auto 25px;
+    border-radius: 12px;
+    border: 3px solid #dcfce7;
+}
+
+/* BUTTON */
+
+button {
+    background: linear-gradient(135deg, #15803d, #22c55e);
+    color: white;
+    border: none;
+    padding: 15px 35px;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #166534;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(22, 101, 52, 0.2);
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+/* RESULT SECTION */
+
+#result {
+    display: none;
+    margin-top: 30px;
+    padding: 25px;
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-radius: 12px;
+}
+
+#result h3 {
+    color: #166534;
+    font-size: 23px;
+    margin-bottom: 12px;
+}
+
+#result p {
+    color: #475569;
+    font-size: 16px;
+    margin-top: 8px;
+}
+
+#error {
+    color: #dc2626 !important;
+}
+
+/* FOOTER */
+
+footer {
+    background: #14532d;
+    color: #dcfce7;
+    text-align: center;
+    padding: 20px;
+    font-size: 14px;
+    margin-top: 60px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 600px) {
+
+    header {
+        padding: 25px 15px;
+    }
+
+    header h2 {
+        font-size: 24px;
+    }
+
+    .container {
+        width: 92%;
+        margin: 30px auto;
+        padding: 25px 15px;
+    }
+
+    .container h1 {
+        font-size: 25px;
+    }
+
+    .upload-box {
+        padding: 25px 12px;
+    }
+
+    button {
+        width: 100%;
+    }
+}

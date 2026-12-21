@@ -1,0 +1,291 @@
+
+* {
+  box-sizing: border-box;
+}
+
+.login-page {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 35px 20px;
+  background:
+    linear-gradient(135deg, #020b07, #071b10, #020b07);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.login-background-card {
+  width: min(940px, 100%);
+  min-height: 700px;
+  padding: 50px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #a1f3a5, #58ce75);
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.4);
+}
+
+.login-farm-image {
+  min-height: 600px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+  padding: 35px 15px;
+  background:
+    linear-gradient(rgba(0, 35, 13, 0.25), rgba(0, 25, 10, 0.4)),
+    url("https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1600&q=85")
+    center / cover no-repeat;
+}
+
+.login-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 30, 12, 0.12);
+}
+
+.login-card {
+  position: relative;
+  z-index: 1;
+  width: 400px;
+  max-width: 100%;
+  padding: 35px 38px 25px;
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.94);
+  color: #14251a;
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(15px);
+}
+
+.login-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.login-logo > span {
+  font-size: 35px;
+}
+
+.login-logo h2 {
+  margin: 0;
+  color: #08752c;
+  font-size: 23px;
+  font-weight: 800;
+}
+
+.login-logo small {
+  display: block;
+  margin-top: 4px;
+  color: #718074;
+  font-size: 11px;
+}
+
+.login-card h1 {
+  margin: 10px 0;
+  text-align: center;
+  font-size: 30px;
+  color: #111b14;
+}
+
+.login-subtitle {
+  margin: 0 0 25px;
+  text-align: center;
+  color: #657268;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.login-card form label {
+  display: block;
+  margin: 15px 0 7px;
+  color: #283b2e;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.login-card form input {
+  width: 100%;
+  height: 43px;
+  padding: 0 13px;
+  border: 1px solid #dce5dd;
+  border-radius: 5px;
+  outline: none;
+  background: #fff;
+  color: #18251b;
+  font-size: 13px;
+  transition: 0.2s;
+}
+
+.login-card form input:focus {
+  border-color: #159447;
+  box-shadow: 0 0 0 3px rgba(21, 148, 71, 0.1);
+}
+
+.password-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.password-field input {
+  padding-right: 65px !important;
+}
+
+.show-password {
+  position: absolute;
+  right: 10px;
+  border: none;
+  background: transparent;
+  color: #16813c;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.forgot-password {
+  display: block;
+  margin: 9px 0 17px auto;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #087b31;
+  font-size: 11px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.login-submit {
+  width: 100%;
+  height: 44px;
+  border: none;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #087d22, #00a83b);
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.login-submit:hover {
+  background: #056c20;
+  transform: translateY(-1px);
+}
+
+.login-submit:disabled,
+.google-login:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.login-message {
+  margin: 13px 0;
+  padding: 10px;
+  border-radius: 5px;
+  background: #fff0ef;
+  color: #c0392b;
+  font-size: 12px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.login-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 22px 0 16px;
+  color: #879188;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.login-divider::before,
+.login-divider::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: #dce5dd;
+}
+
+.google-login {
+  width: 100%;
+  height: 43px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: none;
+  border-radius: 6px;
+  background: #151515;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.google-login:hover {
+  background: #303030;
+}
+
+.google-icon {
+  font-size: 18px;
+  font-weight: 800;
+  color: #4285f4;
+}
+
+.register-text {
+  margin: 22px 0 12px;
+  text-align: center;
+  color: #69746c;
+  font-size: 12px;
+}
+
+.register-text button {
+  margin-left: 5px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #087b31;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.login-footer {
+  margin: 18px 0 0;
+  text-align: center;
+  color: #89928a;
+  font-size: 10px;
+}
+
+@media (max-width: 600px) {
+  .login-page {
+    padding: 15px;
+  }
+
+  .login-background-card {
+    min-height: auto;
+    padding: 15px;
+    border-radius: 16px;
+  }
+
+  .login-farm-image {
+    min-height: 620px;
+    padding: 20px 10px;
+  }
+
+  .login-card {
+    padding: 28px 22px;
+    border-radius: 20px;
+  }
+
+  .login-card h1 {
+    font-size: 25px;
+  }
+}

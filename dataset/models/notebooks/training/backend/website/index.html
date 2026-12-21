@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CropGuard AI - Crop Disease Detection</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h2>🌱 CropGuard AI</h2>
+        <p>Smart Crop Disease Early Warning System</p>
+    </header>
+
+    <main class="container">
+
+        <h1>AI Crop Disease Detection</h1>
+
+        <p>Upload a crop leaf image to detect its disease.</p>
+
+        <div class="upload-box">
+
+            <input
+                type="file"
+                id="imageInput"
+                accept="image/*"
+            >
+
+            <img
+                id="preview"
+                alt="Leaf Image Preview"
+                style="display:none;"
+            >
+
+            <button
+                type="button"
+                id="predictButton"
+                onclick="predictDisease()"
+            >
+                Predict Disease
+            </button>
+
+        </div>
+
+        <div id="result" style="display:none;">
+
+            <h3>Prediction Result</h3>
+
+            <p>
+                <strong>Disease:</strong>
+                <span id="disease"></span>
+            </p>
+
+            <p>
+                <strong>Confidence:</strong>
+                <span id="confidence"></span>
+            </p>
+
+            <p id="error"></p>
+
+        </div>
+
+    </main>
+
+    <footer>
+        <p>© 2026 CropGuard AI | AI-Powered Agriculture</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

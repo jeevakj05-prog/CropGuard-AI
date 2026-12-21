@@ -1,0 +1,26 @@
+# Python environments
+.venv/
+.venv-firebase/
+__pycache__/
+*.pyc
+
+# Node files
+node_modules/
+dist/
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Firebase private keys
+**/firebase-service-account.json
+**/*service-account*.json
+
+# Local database
+**/instance/
+*.db
+
+# Cache
+.vscode/
+.ipynb_checkpoints/

@@ -1,4 +1,3 @@
-
 import os
 import json
 import sqlite3
@@ -263,10 +262,14 @@ def health():
 UNKNOWN_THRESHOLD = 60.0
 
 
+
 @app.route("/predict", methods=["POST"])
 def predict():
 
-    print("\nPREDICT API CALLED SUCCESSFULLY!", flush=True)
+    import time
+    start_time = time.time()
+
+    print("PREDICT REQUEST RECEIVED", flush=True)
 
     if "file" not in request.files:
         return jsonify({
@@ -275,21 +278,16 @@ def predict():
         }), 400
 
     file = request.files["file"]
-
-    print("PREDICT REQUEST RECEIVED", flush=True)
-    print("Uploaded file:", file.filename, flush=True)
-
     connection = None
 
     try:
-        # CHECK FILE
         if not file.filename:
             return jsonify({
                 "status": "error",
                 "message": "Please select an image"
             }), 400
 
-        # READ AND VALIDATE IMAGE
+        # Read image
         image_bytes = file.read()
 
         if not image_bytes:
@@ -298,24 +296,50 @@ def predict():
                 "message": "Uploaded image is empty."
             }), 400
 
-        image = Image.open(BytesIO(image_bytes)).convert("RGB")
+        image = Image.open(
+            BytesIO(image_bytes)
+        ).convert("RGB")
+
         image = image.resize((224, 224))
 
-        image_array = np.array(image, dtype=np.float32)
-        image_array = np.expand_dims(image_array, axis=0)
-
-        # CNN MODEL PREDICTION
-        predictions = model.predict(
-            image_array,
-            verbose=0
+        image_array = np.asarray(
+            image,
+            dtype=np.float32
         )
 
-        probabilities = predictions[0]
+        image_array = np.expand_dims(
+            image_array,
+            axis=0
+        )
 
-        # VALIDATE MODEL OUTPUT
+        print(
+            "IMAGE PREPROCESSING COMPLETED:",
+            round(time.time() - start_time, 2),
+            "seconds",
+            flush=True
+        )
+
+        # Direct CNN inference
+        inference_start = time.time()
+
+        predictions = model(
+            image_array,
+            training=False
+        )
+
+        probabilities = np.asarray(predictions)[0]
+
+        print(
+            "MODEL INFERENCE COMPLETED:",
+            round(time.time() - inference_start, 2),
+            "seconds",
+            flush=True
+        )
+
+        # Validate output
         if len(probabilities) != len(class_names):
             raise ValueError(
-                "Model output does not match the class names."
+                "Model output does not match class names."
             )
 
         if not np.all(np.isfinite(probabilities)):
@@ -328,46 +352,34 @@ def predict():
                 "Model returned invalid probability values."
             )
 
-        # GET TOP PREDICTION
         predicted_index = int(np.argmax(probabilities))
 
         confidence = float(
             probabilities[predicted_index] * 100
         )
 
-        # TOP 5 MODEL PREDICTIONS
-        top_indices = np.argsort(probabilities)[-5:][::-1]
+        print(
+            "TOP PREDICTION:",
+            class_names[predicted_index],
+            "CONFIDENCE:",
+            round(confidence, 2),
+            flush=True
+        )
 
-        print("\n========== MODEL DEBUG ==========", flush=True)
-
-        for index in top_indices:
-            print(
-                class_names[int(index)],
-                ":",
-                round(float(probabilities[index]) * 100, 2),
-                "%",
-                flush=True
-            )
-
-        print("=================================\n", flush=True)
-
-        # UNKNOWN IMAGE CHECK
+        # Unknown image check
         if confidence < UNKNOWN_THRESHOLD:
             disease_name = "Unknown / Not Supported"
             result_type = "unknown"
-
             message = (
                 "The model is not confident enough to identify "
                 "this image. Please upload a clear supported crop leaf image."
             )
-
         else:
             disease_name = class_names[predicted_index]
             result_type = "known"
-
             message = "Prediction completed successfully."
 
-        # SAVE PREDICTION TO SQLITE DATABASE
+        # Save to database
         connection = get_db()
 
         cursor = connection.execute("""
@@ -381,10 +393,15 @@ def predict():
         ))
 
         prediction_id = cursor.lastrowid
-
         connection.commit()
 
-        # API RESPONSE
+        print(
+            "PREDICTION COMPLETED IN:",
+            round(time.time() - start_time, 2),
+            "seconds",
+            flush=True
+        )
+
         return jsonify({
             "status": "success",
             "id": prediction_id,
@@ -401,7 +418,11 @@ def predict():
         }), 400
 
     except Exception as e:
-        print("PREDICTION ERROR:", str(e), flush=True)
+        print(
+            "PREDICTION ERROR:",
+            repr(e),
+            flush=True
+        )
 
         return jsonify({
             "status": "error",
@@ -411,7 +432,6 @@ def predict():
     finally:
         if connection is not None:
             connection.close()
-
 
 # ==========================================
 # GET PREDICTION HISTORY
@@ -465,7 +485,6 @@ def clear_history():
 
     finally:
         connection.close()
-
 
 # ==========================================
 # WEATHER BY CITY NAME
@@ -526,7 +545,6 @@ def weather_by_city():
             "message": "Unable to fetch weather data: " + str(e)
         }), 502
 
-
 # ==========================================
 # WEATHER BY CURRENT LOCATION COORDINATES
 # ==========================================
@@ -564,7 +582,6 @@ def weather_by_coordinates():
             "message": "Unable to fetch weather data: " + str(e)
         }), 502
 
-
 # ==========================================
 # OLD WEBSITE
 # ==========================================
@@ -576,15 +593,12 @@ def home():
         "index.html"
     )
 
-
 @app.route("/<path:filename>")
 def website_files(filename):
     return send_from_directory(
         WEBSITE_DIR,
         filename
     )
-
-
 # ==========================================
 # RUN SERVER
 # ==========================================

@@ -48,7 +48,17 @@ useEffect(() => {
 
     try {
       const response = await fetch(`${API_URL}/history`);
-      const data = await response.json();
+      const responseText = await response.text();
+
+let data;
+
+try {
+  data = JSON.parse(responseText);
+} catch {
+  throw new Error(
+    `Server returned invalid response. Status: ${response.status}. Response: ${responseText || "Empty response"}`
+  );
+}
 
       if (!response.ok || data.status !== "success") {
         throw new Error(data.message || "Unable to load prediction history.");
